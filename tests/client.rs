@@ -31,7 +31,7 @@ fn sends_required_headers_on_get() {
     assert_eq!(r.header("authorization"), Some("Bearer ytt_test_key"));
     assert_eq!(
         r.header("user-agent"),
-        Some("youtubetranscript-net-rust/0.1.0")
+        Some("youtubetranscript-net-rust/0.1.1")
     );
     assert_eq!(r.header("accept"), Some("application/json"));
     assert_eq!(r.header("content-type"), None);

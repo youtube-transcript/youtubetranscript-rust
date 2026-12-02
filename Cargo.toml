@@ -1,11 +1,11 @@
 [package]
 name = "youtubetranscript-net"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Official Rust SDK for the YouTubeTranscript.net API: get YouTube transcripts with timestamps, manage your library and run batches."
 license = "MIT"
 readme = "README.md"
-homepage = "https://youtubetranscript.net/docs/api"
+homepage = "https://youtubetranscript.net/api"
 repository = "https://github.com/youtube-transcript/youtubetranscript-rust"
 documentation = "https://docs.rs/youtubetranscript-net"
 keywords = ["youtube", "transcript", "captions", "subtitles", "api"]

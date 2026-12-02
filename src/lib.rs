@@ -1,4 +1,4 @@
-//! Rust SDK for the [YouTubeTranscript.net](https://youtubetranscript.net/docs/api) API.
+//! Rust SDK for the [YouTubeTranscript.net](https://youtubetranscript.net/api) API.
 //!
 //! ```no_run
 //! use youtubetranscript_net::{Client, GetOptions};

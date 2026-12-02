@@ -11,7 +11,7 @@ use crate::batches::Batches;
 use crate::error::{Error, Result};
 use crate::transcripts::Transcripts;
 
-pub const VERSION: &str = "0.1.0";
+pub const VERSION: &str = "0.1.1";
 const DEFAULT_BASE_URL: &str = "https://api.youtubetranscript.net";
 const MAX_RETRY_AFTER: Duration = Duration::from_secs(60);
 

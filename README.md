@@ -1,6 +1,6 @@
 # youtubetranscript-net
 
-Rust SDK for the [YouTubeTranscript.net API](https://youtubetranscript.net/docs/api): get YouTube transcripts with timestamps, download them as TXT / SRT / VTT / JSON / Markdown, manage your library, and run batches over lists, playlists and channels.
+Rust SDK for the [YouTubeTranscript.net API](https://youtubetranscript.net/api): get YouTube transcripts with timestamps, download them as TXT / SRT / VTT / JSON / Markdown, manage your library, and run batches over lists, playlists and channels.
 
 Blocking client built on `reqwest` (rustls, no OpenSSL), `serde` and `uuid`.
 
