@@ -1,0 +1,31 @@
+name: Release
+
+# Push a tag such as v0.1.0 to publish. The tag must match the version in the package manifest.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # crates.io trusted publishing
+    env:
+      HAS_CARGO_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Tag matches package version
+        run: test "${GITHUB_REF_NAME#v}" = "$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys;print(json.load(sys.stdin)["packages"][0]["version"])')"
+      - run: cargo test --all-targets
+      # crates.io trusted publishing; the first version needs the CARGO_REGISTRY_TOKEN secret instead.
+      - uses: rust-lang/crates-io-auth-action@v1.0.6
+        id: auth
+        if: env.HAS_CARGO_TOKEN != 'true'
+      - run: cargo publish
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN || steps.auth.outputs.token }}

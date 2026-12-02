@@ -1,0 +1,26 @@
+[package]
+name = "youtubetranscript-net"
+version = "0.1.0"
+edition = "2021"
+description = "Official Rust SDK for the YouTubeTranscript.net API: get YouTube transcripts with timestamps, manage your library and run batches."
+license = "MIT"
+readme = "README.md"
+homepage = "https://youtubetranscript.net/docs/api"
+repository = "https://github.com/youtube-transcript/youtubetranscript-rust"
+documentation = "https://docs.rs/youtubetranscript-net"
+keywords = ["youtube", "transcript", "captions", "subtitles", "api"]
+categories = ["api-bindings"]
+
+[lib]
+name = "youtubetranscript_net"
+path = "src/lib.rs"
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+
+[[example]]
+name = "e2e"
+path = "examples/e2e.rs"
