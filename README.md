@@ -11,7 +11,7 @@ Blocking client built on `reqwest` (rustls, no OpenSSL), `serde` and `uuid`.
 youtubetranscript-net = "0.1"
 ```
 
-Create an API key at <https://youtubetranscript.net/account/api-keys>. Requests spend the same credits as the website.
+Create an API key at <https://youtubetranscript.net/account/api-keys>. Requests spend the same credits as the website. Creating a key needs a [subscription or a credit pack](https://youtubetranscript.net/pricing).
 
 ```sh
 export YTT_API_KEY=ytt_...
